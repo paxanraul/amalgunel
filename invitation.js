@@ -91,3 +91,78 @@ document.addEventListener('visibilitychange', () => {
   else updateCountdown();
 });
 updateCountdown();
+
+// The audio file starts at 00:34 of the recording, including on each loop.
+const music = document.querySelector('#music');
+const musicButton = document.querySelector('.music');
+const musicLabel = musicButton.querySelector('span');
+let startOnGesture = true;
+let resumeOnReturn = false;
+let fadeFrame;
+
+function showPlayback(playing) {
+  const label = playing ? 'Пауза' : music.currentTime > 0 ? 'Продолжить' : 'Включить музыку';
+  musicButton.classList.toggle('playing', playing);
+  musicButton.setAttribute('aria-label', playing ? 'Поставить музыку на паузу' : label);
+  musicLabel.textContent = label;
+}
+
+async function startMusic() {
+  if (document.hidden) return;
+  try {
+    music.volume = 0.05;
+    await music.play();
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    showPlayback(false);
+    if (error.name === 'NotSupportedError') {
+      musicButton.hidden = true;
+      startOnGesture = false;
+    }
+  }
+}
+
+music.addEventListener('playing', () => {
+  startOnGesture = false;
+  showPlayback(true);
+  cancelAnimationFrame(fadeFrame);
+  const started = performance.now();
+  function fade(now) {
+    const progress = Math.min(1, Math.max(0, (now - started) / 900));
+    music.volume = 0.05 + 0.5 * progress;
+    if (progress < 1) fadeFrame = requestAnimationFrame(fade);
+  }
+  fadeFrame = requestAnimationFrame(fade);
+});
+music.addEventListener('pause', () => {
+  cancelAnimationFrame(fadeFrame);
+  showPlayback(false);
+});
+musicButton.addEventListener('click', () => {
+  startOnGesture = false;
+  resumeOnReturn = false;
+  if (music.paused) startMusic();
+  else music.pause();
+});
+
+// Some browsers require a real user gesture before they allow audible playback.
+function unlockMusic(event) {
+  if (!startOnGesture || !music.paused || musicButton.contains(event.target)) return;
+  if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+  startMusic();
+}
+for (const type of ['click', 'touchend', 'keydown']) {
+  document.addEventListener(type, unlockMusic, { capture: true, passive: true });
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    resumeOnReturn = !music.paused;
+    music.pause();
+  } else if (resumeOnReturn || startOnGesture) {
+    resumeOnReturn = false;
+    startMusic();
+  }
+});
+musicButton.hidden = false;
+startMusic();

@@ -367,3 +367,31 @@ address { margin-top: .4em; line-height: 1.35 }
   .place::before { margin: 2rem auto }
   #guests { padding-top: 1.5rem }
 }
+
+/* Sound control stays above the opening envelope and the invitation. */
+.music:not([hidden]) {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px 0 12px;
+  color: #494a21;
+  background: #fff9e9f2;
+  border-radius: 30px;
+  border: 1px solid #f3deb1;
+  box-shadow: 0 3px 12px #29240a26;
+  font: 400 1rem/1.1 Cormorant, Georgia, serif;
+  cursor: pointer;
+}
+.music:not(.playing) .pause-icon, .music.playing .play-icon { display: none }
+@media (max-height: 690px), (max-width: 350px) {
+  .music:not([hidden]) { top: calc(env(safe-area-inset-top, 0px) + 6px); right: 7px; padding: 0 }
+  .music span { display: none }
+}
+@media print { .music:not([hidden]) { display: none } }
