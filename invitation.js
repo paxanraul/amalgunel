@@ -101,7 +101,7 @@ let resumeOnReturn = false;
 let fadeFrame;
 
 function showPlayback(playing) {
-  const label = playing ? 'Пауза' : music.currentTime > 0 ? 'Продолжить' : 'Включить музыку';
+  const label = playing ? 'Пауза' : music.played.length > 0 ? 'Продолжить' : 'Включить музыку';
   musicButton.classList.toggle('playing', playing);
   musicButton.setAttribute('aria-label', playing ? 'Поставить музыку на паузу' : label);
   musicLabel.textContent = label;
