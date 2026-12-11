@@ -193,7 +193,7 @@ body::before { z-index: -1 }
 
 /* Start the inner lettering as the moving flaps clear the monogram. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .revealing .portrait .crest { animation: appear 1250ms ease 850ms backwards }
+  .revealing .keepsake { animation: appear 1250ms ease 850ms backwards }
   .revealing .occasion { animation: appear 1100ms ease 1100ms backwards }
   .revealing .celebration .names { animation: rise 1200ms ease 1360ms backwards }
   .revealing .date { animation: rise 1050ms ease 1770ms backwards }
@@ -215,20 +215,38 @@ body::before { z-index: -1 }
   min-height: 31rem;
   max-height: 76rem;
 }
-.occasion, .celebration, .scroll {
+.occasion, .keepsake, .celebration, .scroll {
   position: absolute;
   left: 50%;
   transform: translate(-50%, -50%);
   white-space: nowrap;
 }
 .occasion {
-  top: 14%;
+  top: 10.5%;
   font-size: clamp(1.2rem, min(5.5vw, 3.2svh), 2.25rem);
   text-transform: uppercase;
   letter-spacing: .13em;
   padding-left: .13em;
 }
-.portrait .crest { top: 39%; width: min(59vw, 40svh, 29rem); opacity: .52 }
+.keepsake {
+  top: 35.5%;
+  height: min(36%, 76vw);
+  aspect-ratio: 9 / 10;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #37351d;
+  box-shadow: 0 0 0 1px #f3deb1bd, 0 8px 26px #30271133;
+  outline: 1px solid #f3deb19c;
+  outline-offset: 6px;
+}
+.keepsake img {
+  position: absolute;
+  width: 100%;
+  height: 155%;
+  bottom: 0;
+  object-fit: cover;
+  filter: saturate(.76) sepia(.13);
+}
 .celebration { top: 71.5% }
 .celebration .names { outline: none; font-size: min(9vw, 7svh, 4.65rem) }
 time { display: block; margin-top: clamp(1rem, 3.3svh, 2.5rem) }
@@ -343,7 +361,7 @@ address { margin-top: .4em; line-height: 1.35 }
   body, :root { background: white; color: #4a4b22 }
   .sealed .portrait { visibility: visible }
   .portrait { min-height: 0; height: 38vh }
-  .portrait .crest { width: 16vh; top: 35% }
+  .keepsake { height: 11vh; top: 31% }
   .celebration .names { font-size: 28pt }
   .occasion, .date, .hour { font-size: 18pt }
   .place::before { margin: 2rem auto }
