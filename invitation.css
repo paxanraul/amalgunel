@@ -245,7 +245,7 @@ body::before { z-index: -1 }
   height: 155%;
   bottom: 0;
   object-fit: cover;
-  filter: grayscale(100%);
+  filter: saturate(.76) sepia(.13);
 }
 .celebration { top: 71.5% }
 .celebration .names { outline: none; font-size: min(9vw, 7svh, 4.65rem) }
