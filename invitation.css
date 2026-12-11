@@ -1,0 +1,351 @@
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  font-style: italic;
+  src: url("fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  font-style: italic;
+  src: url("fonts/cormorant-garamond-cyrillic-400-italic.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: Pinyon;
+  src: url("fonts/pinyon-script-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --paper: #696b36;
+  --ivory: #fff9e9;
+  --gold: #f3deb1;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  color: var(--ivory);
+  background-color: var(--paper);
+  font: 400 100%/1.45 Cormorant, "Times New Roman", serif;
+  text-align: center;
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box }
+body, p, h1, h2 { margin: 0 }
+h1, h2, b { font-weight: 400 }
+img { display: block; height: auto; user-select: none; -webkit-user-drag: none }
+a { text-decoration: none; color: inherit }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 6px }
+::selection { color: #46491b; background: var(--gold) }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The inner sheet doubles as the two visible side folds. */
+body {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 42% 18%, #75773f, var(--paper) 55%, #5f622e);
+}
+body::before, .stock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/paper.webp") repeat 0 0 / 500px;
+  mix-blend-mode: overlay;
+  opacity: .15;
+  pointer-events: none;
+}
+body::before { z-index: -1 }
+
+/* Closed invitation */
+.sealed { overflow: hidden; overscroll-behavior: none }
+.envelope {
+  --joint: 60%;
+  --top-depth: min(33.5vw, 23vw + 6dvh, 46dvh);
+  --bottom-depth: min(30vw, 37dvh);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.envelope:focus { outline: none }
+.flap, .stock, .lettering {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flap { inset-inline: -1px }
+.upper {
+  bottom: calc(100% - var(--joint));
+  filter: drop-shadow(0 1px 0 #f6e2a330) drop-shadow(0 2px 2px #1f210e4d)
+          drop-shadow(0 7px 7px #20200d55) drop-shadow(0 16px 21px #26230d26);
+}
+.lower {
+  top: var(--joint);
+  filter: drop-shadow(0 -1px 0 #fff0b337) drop-shadow(0 -2px 3px #1e200d40)
+          drop-shadow(0 -7px 8px #26230c50) drop-shadow(0 -17px 22px #26230d22);
+}
+.stock { isolation: isolate }
+.upper .stock {
+  background: radial-gradient(ellipse 75% 108% at 45% 36%, #797b43 0%, #70733a 48%, #646832 85%, #5d612b);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--top-depth)),
+    53% calc(100% - var(--top-depth) * .06), 52% calc(100% - var(--top-depth) * .042),
+    51% calc(100% - var(--top-depth) * .03), 50% calc(100% - var(--top-depth) * .026),
+    49% calc(100% - var(--top-depth) * .03), 48% calc(100% - var(--top-depth) * .042),
+    47% calc(100% - var(--top-depth) * .06), 0 calc(100% - var(--top-depth)));
+}
+.lower .stock {
+  background: radial-gradient(ellipse 67% 136% at 50% 30%, #76783e, #696d35 64%, #5c602c);
+  clip-path: polygon(0 100%, 0 var(--bottom-depth),
+    47% calc(var(--bottom-depth) * .06), 48% calc(var(--bottom-depth) * .042),
+    49% calc(var(--bottom-depth) * .03), 50% calc(var(--bottom-depth) * .026),
+    51% calc(var(--bottom-depth) * .03), 52% calc(var(--bottom-depth) * .042),
+    53% calc(var(--bottom-depth) * .06), 100% var(--bottom-depth), 100% 100%);
+}
+.upper .stock::before { background-position: 70px 140px }
+.lower .stock::before { background-position: 310px 40px }
+.crest, .cover-title, .seal {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.lettering .crest {
+  top: 18.5%;
+  width: min(63vw, 35dvh, 29rem);
+  opacity: .32;
+}
+.cover-title { top: 39%; white-space: nowrap }
+.names, .script { display: block; line-height: 1.12 }
+.names {
+  font-size: min(8.7vw, 7.5dvh, 5rem);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  padding-left: .045em;
+}
+.names i { font-size: .83em; vertical-align: .04em }
+.script {
+  margin-top: .13em;
+  font: 400 min(9.4vw, 6.8dvh, 4.65rem)/1.22 Pinyon, cursive;
+  color: #fff1cd;
+}
+.seal {
+  top: var(--joint);
+  width: min(26vw, 16.5dvh, 11rem);
+  border-radius: 50%;
+  filter: saturate(.78) drop-shadow(0 2px 1px #3217008c) drop-shadow(1px 6px 6px #3725055e);
+}
+.seal img {
+  width: 100%;
+  transform: rotate(-10deg);
+  transition: transform 200ms var(--ease-out);
+}
+.envelope:focus-visible .seal { outline: 2px solid var(--ivory); outline-offset: 7px }
+/* Keep the paper and seal still as the lettering appears. */
+.cover-title .names { animation: appear 850ms ease backwards }
+.cover-title .script { animation: appear 800ms ease 260ms backwards }
+.sealed .portrait { visibility: hidden }
+.opening .portrait { visibility: visible }
+.opening .envelope { cursor: default }
+.opening .lettering { animation: fade 500ms ease both }
+.opening .seal { animation: unseal 550ms ease both }
+.opening .upper { animation: lift 1800ms var(--ease-in-out) 125ms both }
+.opening .lower { animation: lower 1800ms var(--ease-in-out) 125ms both }
+@keyframes lift { to { transform: translateY(-73dvh) } }
+@keyframes lower { to { transform: translateY(73dvh) } }
+@keyframes fade { to { opacity: 0 } }
+@keyframes appear { from { opacity: 0 } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } }
+@keyframes unseal {
+  to { transform: translate(-50%, -50%) scale(1.09) rotate(-5deg); opacity: 0 }
+}
+
+/* Start the inner lettering as the moving flaps clear the monogram. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .revealing .portrait .crest { animation: appear 1250ms ease 850ms backwards }
+  .revealing .occasion { animation: appear 1100ms ease 1100ms backwards }
+  .revealing .celebration .names { animation: rise 1200ms ease 1360ms backwards }
+  .revealing .date { animation: rise 1050ms ease 1770ms backwards }
+  .revealing .hour { animation: rise 950ms ease 2020ms backwards }
+  .revealing .scroll { animation: appear 850ms ease 2300ms backwards }
+  .scroll:focus-visible { opacity: 1 !important }
+  .details section, .signature {
+    transition: opacity 950ms ease, transform 1100ms var(--ease-out);
+  }
+  .details .waiting:not(:focus-within) { opacity: 0; transform: translateY(12px) }
+  .details section:focus-within { transition: none }
+}
+
+/* Open invitation */
+.portrait {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 31rem;
+  max-height: 76rem;
+}
+.occasion, .celebration, .scroll {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.occasion {
+  top: 14%;
+  font-size: clamp(1.2rem, min(5.5vw, 3.2svh), 2.25rem);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  padding-left: .13em;
+}
+.portrait .crest { top: 39%; width: min(59vw, 40svh, 29rem); opacity: .52 }
+.celebration { top: 71.5% }
+.celebration .names { outline: none; font-size: min(9vw, 7svh, 4.65rem) }
+time { display: block; margin-top: clamp(1rem, 3.3svh, 2.5rem) }
+.date {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(2.1rem, min(10vw, 6svh), 4.5rem);
+  line-height: 1;
+}
+.date span { padding: 0 .35em }
+.date span + span { border-left: 1px solid currentColor }
+.hour {
+  display: block;
+  margin-top: .5em;
+  font-size: clamp(1.4rem, min(6vw, 3.7svh), 2.5rem);
+  letter-spacing: .025em;
+}
+.scroll {
+  top: 93%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  font-size: clamp(1rem, 2.1svh, 1.3rem);
+}
+.scroll svg { height: 1.14em }
+
+.details {
+  max-width: 39rem;
+  margin: 0 auto;
+  padding: 0 1.4rem calc(4.5rem + env(safe-area-inset-bottom));
+  font-size: clamp(1.22rem, 1.02rem + 1vw, 1.65rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+#guests { padding-top: clamp(5rem, 13svh, 9.5rem) }
+.details h2 {
+  font-size: clamp(1.7rem, 1.25rem + 2.05vw, 2.95rem);
+  line-height: 1.2;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.details p { margin: 1.25em auto 0 }
+.details p + p { margin-top: .45em }
+.countdown::before, .place::before {
+  content: "";
+  display: block;
+  width: clamp(4.5rem, 16vw, 6.75rem);
+  height: 1px;
+  margin: clamp(3.75rem, 9svh, 6.5rem) auto;
+  background-color: var(--gold);
+}
+.countdown h2 { font-size: 1.05em; text-transform: none; letter-spacing: 0 }
+.clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 21em);
+  margin: .75em auto 0;
+}
+.clock[hidden] { display: none }
+.clock > span { position: relative; font-size: .82em }
+.clock b, .clock > span + span::before {
+  display: block;
+  font-size: clamp(2.2rem, 10.6vw, 4rem);
+  line-height: 1.2;
+  padding-bottom: .15em;
+  font-variant-numeric: tabular-nums;
+}
+.clock > span + span::before {
+  content: ":";
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+}
+.place .restaurant { font-size: 1.12em; text-transform: uppercase; letter-spacing: .02em }
+address { margin-top: .4em; line-height: 1.35 }
+.map {
+  margin-top: 2.2em;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65em;
+  border-radius: 100px;
+  border: 1px solid currentColor;
+  padding: 1.13em 1.5em;
+  font: 400 clamp(.875rem, 1.3vw, 1rem)/1.25 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+.signature { margin: clamp(4.3rem, 11svh, 8rem) auto 0; width: min(32vw, 9.5rem); opacity: .5 }
+
+@media (hover: hover) and (pointer: fine) {
+  .seal:hover img { transform: rotate(-6deg) scale(1.045) }
+  .map:hover { background-color: var(--ivory); color: #54561f }
+}
+.envelope:active .seal img { transform: rotate(-10deg) scale(.96) }
+.map:active { transform: scale(.97) }
+@media (max-height: 500px) {
+  .seal { width: min(20dvh, 5rem) }
+  .lettering .crest { opacity: .4 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope * { animation: none !important }
+  .seal img, .map { transition: none }
+  .envelope .seal img { transform: rotate(-10deg) !important }
+  .map:active { transform: none }
+}
+@media print {
+  .envelope, .scroll, .countdown, .signature { display: none }
+  html.sealed { overflow: visible }
+  body, :root { background: white; color: #4a4b22 }
+  .sealed .portrait { visibility: visible }
+  .portrait { min-height: 0; height: 38vh }
+  .portrait .crest { width: 16vh; top: 35% }
+  .celebration .names { font-size: 28pt }
+  .occasion, .date, .hour { font-size: 18pt }
+  .place::before { margin: 2rem auto }
+  #guests { padding-top: 1.5rem }
+}
